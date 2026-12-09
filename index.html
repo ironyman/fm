@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fm file manager</title>
+<meta name="description" content="A GPU-rendered native file manager for macOS and Windows where Git branches, archives and servers open as folders. Keyboard-first, with Git, a terminal and an editor built in.">
+<meta property="og:title" content="fm file manager">
+<meta property="og:description" content="A GPU-rendered native file manager where branches, archives and servers open as folders.">
+<meta property="og:image" content="mac/media/git.jpg">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+  // Which platform's parts show (assets/site.js switches them): ?p=mac or ?p=windows, else the one picked last with
+  // the switch, else the one this computer runs; phones and tablets (Android, iOS, iPadOS) get Windows', anything
+  // else (Linux) the Mac's. iPadOS Safari calls itself a Mac: a touch screen gives it away.
+  (function () {
+    var p = (/[?&]p=(mac|windows)\b/.exec(location.search) || [])[1];
+    if (!p) try { p = localStorage.getItem('fm-platform'); } catch (e) {}
+    if (p !== 'mac' && p !== 'windows') {
+      var ua = navigator.userAgent || '';
+      var plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+      var mobile = /Android|iPhone|iPad|iPod/.test(ua + ' ' + plat) ||
+        (/Mac/.test(plat + ' ' + ua) && navigator.maxTouchPoints > 1);
+      p = mobile || /^Win|Windows/.test(plat) || /Windows NT/.test(ua) ? 'windows' : 'mac';
+    }
+    document.documentElement.setAttribute('data-platform', p);
+  })();
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">fm</a>
+    <nav>
+      <a href="#features" class="hide-sm">Features</a>
+      <!-- free beta for now: the pricing section is hidden; restore with it -->
+      <!-- <a href="#pricing" class="hide-sm">Pricing</a> -->
+      <span class="platform" role="group" aria-label="Platform">
+        <button type="button" data-platform="mac" aria-pressed="false">Mac</button>
+        <button type="button" data-platform="windows" aria-pressed="false">Windows</button>
+      </span>
+      <a class="discord" href="https://discord.gg/QfSU6YkYAF" title="Feedback and suggestions on Discord" aria-label="Discord: feedback and suggestions"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.873-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="wip mac">The Mac port is a work in progress · <a href="https://discord.gg/QfSU6YkYAF">follow along on Discord</a></p>
+      <h1><span class="mac">A file manager where branches, archives and servers open as folders</span><span class="win">Every folder, the next frame.</span></h1>
+      <p class="lede"><span class="mac">A native file manager that never makes you wait, driven from the keyboard, with Git, a terminal and a real editor built in.</span><span class="win">4 to 14 times faster than File Explorer. Branches, archives and servers open as folders.</span><span class="mac"> Runs standalone. Yours to keep.</span></p>
+      <!-- the releases: point these at wherever the .dmg, installer and zip are published -->
+      <div class="cta mac">
+        <a class="btn primary" href="download/fm-macos-arm64.dmg">Download for Mac</a>
+        <!-- <a class="btn" href="#pricing">Buy license</a> -->
+      </div>
+      <div class="cta win">
+        <a class="btn primary" href="download/fm-windows-x64-setup.exe">Download for Windows</a>
+        <!-- <a class="btn" href="#pricing">Buy license</a> -->
+      </div>
+      <!-- the version: the release's (fm's own is 0.<commits>.0) -->
+      <p class="fine mac">Work-in-progress preview v0.319 · 15 MB · macOS 13 or later, Apple Silicon · No telemetry, no Electron</p>
+      <p class="fine win">Free beta v0.356 · 21 MB · Windows 10 and 11 · <a href="download/fm.exe" download>Portable fm.exe</a> (64 MB, no install) · No telemetry, no Electron</p>
+      <div class="shot">
+        <video class="mac" data-clip muted loop playsinline preload="metadata" data-poster="mac/media/jump.jpg" aria-label="Jumping to a project with Cmd+P, then to a file with Cmd+E, and opening it in fm's editor">
+          <source data-src="mac/media/jump.webm" type="video/webm"><source data-src="mac/media/jump.mp4" type="video/mp4">
+        </video>
+        <video class="win" data-clip muted loop playsinline preload="metadata" data-poster="windows/media/jump.jpg" aria-label="Jumping to a project with Ctrl+P, then to a file with Ctrl+E, and opening it in fm's editor">
+          <source data-src="windows/media/jump.webm" type="video/webm"><source data-src="windows/media/jump.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section class="speed" id="speed">
+    <div class="wrap">
+      <h2>Never wait on your files again</h2>
+      <p class="sub">Every frame is drawn on the GPU and every folder is read in the background, so fm starts in a blink, and a folder you open shows on the very next frame.</p>
+      <div class="facts win">
+        <div class="fact"><b>116 ms</b><span>from starting to the first frame</span></div>
+        <div class="fact"><b>125 ms</b><span>until it's done starting, in a Git repository</span></div>
+        <div class="fact"><b>Next frame</b><span>a folder you open shows 16 ms later, at 60 Hz</span></div>
+        <div class="fact"><b>Milliseconds</b><span>to search every file on your drives, from a full index of each NTFS drive, kept current as files change</span></div>
+      </div>
+      <div class="race win">
+        <h3>fm and File Explorer, opening the same folder</h3>
+        <p class="what">From starting the program with a folder until the window shows it completely</p>
+        <div class="case"><span class="name">A folder of 50,000 files</span>
+          <div class="bars">
+            <span class="who">fm</span><span class="track"><span class="bar fm" style="--w:0.129"></span><b>0.23 s</b></span>
+            <span class="who">File Explorer</span><span class="track"><span class="bar ex" style="--w:0.533"></span><b>0.95 s</b></span>
+          </div><span class="x">4× faster</span></div>
+        <div class="case"><span class="name">A zip of 10,000 files</span>
+          <div class="bars">
+            <span class="who">fm</span><span class="track"><span class="bar fm" style="--w:0.07"></span><b>0.12 s</b></span>
+            <span class="who">File Explorer</span><span class="track"><span class="bar ex" style="--w:1.0"></span><b>1.78 s</b></span>
+          </div><span class="x">14× faster</span></div>
+        <!-- scripts/site-clips/bench_windows.py measures it: re-run and update these after a change that could slow fm -->
+        <p class="method">Median of 7 runs after a warm-up, on a laptop (Ryzen 7 7840U, NVMe SSD, Windows 11). Both measured the same way, from outside: each window read until it stopped changing. Explorer's process is already running, as it always is; fm starts its own each time.</p>
+      </div>
+      <figure class="still win">
+        <!-- scripts/site-clips/shot_startup.py takes it -->
+        <div class="zoom"><img data-src="windows/media/startup.jpg" alt="fm's Startup Performance page: 116 ms to the first frame, 125 ms to idle, 83 MB peak working set" width="1600" height="1000"></div>
+        <figcaption>fm's own <b>Startup Performance</b> page (in the command palette), after starting in a Git repository on a laptop. Open it on your own PC to see your numbers.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="features" id="features">
+
+      <article class="feature">
+        <div class="text">
+          <h2>Get anywhere without touching the mouse</h2>
+          <p><kbd><span class="mac">Cmd</span><span class="win">Ctrl</span>+P</kbd> jumps to any folder: recents, bookmarks, drives, or a path you type. <kbd><span class="mac">Cmd</span><span class="win">Ctrl</span>+E</kbd> finds any file in the repository you're in.</p>
+          <p>Every command has a key, and every key can be changed, with chords, as in a code editor.</p>
+        </div>
+        <div class="shot">
+          <video class="mac" data-clip muted loop playsinline preload="metadata" data-poster="mac/media/palette.jpg" aria-label="The command palette splitting the pane, then listing theme commands">
+            <source data-src="mac/media/palette.webm" type="video/webm"><source data-src="mac/media/palette.mp4" type="video/mp4">
+          </video>
+          <video class="win" data-clip muted loop playsinline preload="metadata" data-poster="windows/media/palette.jpg" aria-label="The command palette splitting the pane, then listing theme commands">
+            <source data-src="windows/media/palette.webm" type="video/webm"><source data-src="windows/media/palette.mp4" type="video/mp4">
+          </video>
+        </div>
+      </article>
+
+      <article class="feature alt">
+        <div class="text">
+          <h2>Git, right where your files are</h2>
+          <p>Folders in a repository show each file's status as you browse. <kbd><span class="mac">Shift+Cmd+G</span><span class="win">Ctrl+Shift+G</span></kbd> opens the Git view.</p>
+          <ul>
+            <li>History graph, with search over messages, code and files</li>
+            <li>Staging by file or by line, branches and stashes</li>
+            <li>A three-way merge editor for conflicts</li>
+          </ul>
+        </div>
+        <div class="shot">
+          <video class="mac" data-clip muted loop playsinline preload="metadata" data-poster="mac/media/git.jpg" aria-label="The Git view's history graph, stepping through commits">
+            <source data-src="mac/media/git.webm" type="video/webm"><source data-src="mac/media/git.mp4" type="video/mp4">
+          </video>
+          <video class="win" data-clip muted loop playsinline preload="metadata" data-poster="windows/media/git.jpg" aria-label="The Git view's history graph, stepping through commits">
+            <source data-src="windows/media/git.webm" type="video/webm"><source data-src="windows/media/git.mp4" type="video/mp4">
+          </video>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div class="text">
+          <h2>Archives are just folders</h2>
+          <p>Open zip, 7z, rar, tar, ISO and every other format 7-Zip knows as if it were a folder. Copy in and out, rename, delete.</p>
+          <p>Changes are staged and written only when you commit them with <kbd><span class="mac">Cmd</span><span class="win">Ctrl</span>+S</kbd>.</p>
+        </div>
+        <div class="shot">
+          <video class="mac" data-clip muted loop playsinline preload="metadata" data-poster="mac/media/archive.jpg" aria-label="Opening a zip file and browsing into a folder inside it">
+            <source data-src="mac/media/archive.webm" type="video/webm"><source data-src="mac/media/archive.mp4" type="video/mp4">
+          </video>
+          <video class="win" data-clip muted loop playsinline preload="metadata" data-poster="windows/media/archive.jpg" aria-label="Opening a zip file and browsing into a folder inside it">
+            <source data-src="windows/media/archive.webm" type="video/webm"><source data-src="windows/media/archive.mp4" type="video/mp4">
+          </video>
+        </div>
+      </article>
+
+      <article class="feature alt">
+        <div class="text">
+          <h2>See inside files as you move through them</h2>
+          <p>Finder-style columns with a preview of each file as you move through them. Switch between Details, List, Columns and icons of any size with <kbd><span class="mac">Cmd</span><span class="win">Ctrl</span></kbd> and the scroll wheel.</p>
+          <p class="mac"><kbd>Space</kbd> shows the selection in Quick Look.</p>
+          <p class="win"><kbd>F3</kbd> opens images, video, PDF, Word, Excel and PowerPoint files, Markdown and CSV in their own viewers.</p>
+        </div>
+        <div class="shot">
+          <video class="mac" data-clip muted loop playsinline preload="metadata" data-poster="mac/media/columns.jpg" aria-label="Columns view previewing source files">
+            <source data-src="mac/media/columns.webm" type="video/webm"><source data-src="mac/media/columns.mp4" type="video/mp4">
+          </video>
+          <video class="win" data-clip muted loop playsinline preload="metadata" data-poster="windows/media/columns.jpg" aria-label="Columns view previewing source files">
+            <source data-src="windows/media/columns.webm" type="video/webm"><source data-src="windows/media/columns.mp4" type="video/mp4">
+          </video>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div class="text">
+          <h2>A terminal in every tab</h2>
+          <p><kbd>Ctrl+`</kbd> opens a terminal in the folder you're in, under your files. Every tab has its own, running <span class="mac">your shell</span><span class="win">PowerShell, Command Prompt, WSL or the shell you choose</span>.</p>
+        </div>
+        <div class="shot">
+          <video class="mac" data-clip muted loop playsinline preload="metadata" data-poster="mac/media/terminal.jpg" aria-label="Opening the terminal under a repository and running git log">
+            <source data-src="mac/media/terminal.webm" type="video/webm"><source data-src="mac/media/terminal.mp4" type="video/mp4">
+          </video>
+          <video class="win" data-clip muted loop playsinline preload="metadata" data-poster="windows/media/terminal.jpg" aria-label="Opening the terminal under a repository and running git log">
+            <source data-src="windows/media/terminal.webm" type="video/webm"><source data-src="windows/media/terminal.mp4" type="video/mp4">
+          </video>
+        </div>
+      </article>
+
+      <article class="feature alt mac">
+        <div class="text">
+          <h2>Your Mac's insides, as folders</h2>
+          <p>Parts of macOS you'd otherwise reach through Terminal, browsed like any folder, with their actions in the right-click menu:</p>
+          <ul>
+            <li><b>Background Items</b>: launchd's agents and daemons, their state, and start, stop, load or disable</li>
+            <li><b>Preferences</b>: every defaults domain and key</li>
+            <li><b>Crash Reports</b>, <b>iOS Simulators</b>, <b>iCloud</b>, <b>App Containers</b></li>
+            <li><b>Snapshots</b> (APFS and Time Machine) and the <b>I/O Registry</b></li>
+          </ul>
+        </div>
+        <div class="shot">
+          <video data-clip muted loop playsinline preload="metadata" data-poster="mac/media/places.jpg" aria-label="Browsing launchd's background items and Apple's agents">
+            <source data-src="mac/media/places.webm" type="video/webm"><source data-src="mac/media/places.mp4" type="video/mp4">
+          </video>
+        </div>
+      </article>
+
+      <article class="feature alt win">
+        <div class="text">
+          <h2>Windows' insides, as folders</h2>
+          <p>Parts of Windows you'd otherwise reach through regedit, the consoles or PowerShell, browsed like any folder, with their actions in the right-click menu:</p>
+          <ul>
+            <li><b>Registry</b>: every hive, as <code>HKLM:\</code> and <code>HKCU:\</code> paths, and the private hives of Store apps</li>
+            <li><b>Scheduled Tasks</b>: browse, run, edit and create them</li>
+            <li><b>Shadow Copies</b>, to copy back an older version of a file</li>
+            <li><b>WSL distributions</b>, <b>Performance Counters</b> and the <b>Boot Configuration</b></li>
+          </ul>
+        </div>
+        <div class="shot">
+          <video data-clip muted loop playsinline preload="metadata" data-poster="windows/media/registry.jpg" aria-label="Typing a registry path into Ctrl+P and browsing keys and values as folders and files">
+            <source data-src="windows/media/registry.webm" type="video/webm"><source data-src="windows/media/registry.mp4" type="video/mp4">
+          </video>
+        </div>
+      </article>
+
+      <article class="feature win">
+        <div class="text">
+          <h2>See what every program is doing</h2>
+          <p><kbd>Shift+Esc</kbd> opens htop style meters and process table with every process's modules, handles, threads and connections, and who holds a file open.</p>
+          <p>CPU, memory, disk, network, GPU and NPU views, with NVIDIA's full counters when its driver is there.</p>
+        </div>
+        <div class="shot">
+          <video data-clip muted loop playsinline preload="metadata" data-poster="windows/media/taskmgr.jpg" aria-label="fm's Task Manager tab with its meters and process table">
+            <source data-src="windows/media/taskmgr.webm" type="video/webm"><source data-src="windows/media/taskmgr.mp4" type="video/mp4">
+          </video>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <section class="band midcta">
+    <div class="wrap">
+      <h2>Available in free beta</h2>
+      <p class="sub">Every feature, no account, nothing to sign up for.</p>
+      <div class="cta">
+        <a class="btn primary mac" href="download/fm-macos-arm64.dmg">Download for Mac</a>
+        <a class="btn primary win" href="download/fm-windows-x64-setup.exe">Download for Windows</a>
+        <!-- <a class="btn" href="#pricing">Buy license</a> -->
+      </div>
+    </div>
+  </section>
+
+  <section class="band mac">
+    <div class="wrap">
+      <h2>Works like a Mac app</h2>
+      <p class="sub">fm uses macOS's own pieces where they matter.</p>
+      <div class="grid">
+        <div class="card"><h3>The Trash</h3><p>Delete moves items to Finder's Trash, so Put Back works. <kbd>Cmd+Z</kbd> undoes it too.</p></div>
+        <div class="card"><h3>Drag out</h3><p>Drag files to Finder, Mail, a browser's upload or the Dock, as you would from Finder.</p></div>
+        <div class="card"><h3>Quick Look</h3><p>Video, PDF, Office and Keynote documents preview through Quick Look, in fm's own tab.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band win">
+    <div class="wrap">
+      <h2>Made for Windows</h2>
+      <p class="sub">fm takes over where Explorer used to be, for your account only, and can be put back at any time.</p>
+      <div class="grid">
+        <div class="card"><h3>Your Win+E</h3><p>One command makes Win+E open fm instead of Explorer; another does the same for folders that shortcuts, the Run box and other programs open.</p></div>
+        <div class="card"><h3>Your Open and Save dialog</h3><p>fm becomes the file dialog of browsers, Electron, .NET and most other programs, with your tabs, bookmarks and palettes. Hold Shift for Windows' own.</p></div>
+        <div class="card"><h3>Every file on every drive</h3><p><kbd>Alt+E</kbd> searches the name of every file on your NTFS drives as you type, in milliseconds, kept current from the change journal.</p></div>
+        <div class="card"><h3>The Recycle Bin and Explorer</h3><p>Delete goes to the Recycle Bin. Drag files to and from Explorer and other programs. Shift+right-click for Windows' own menu.</p></div>
+        <div class="card"><h3>Who changed that file</h3><p>Monitor a folder or registry key to see, as it happens, which programs read and write it, as Process Monitor would.</p></div>
+        <div class="card"><h3>Event logs, and why it crashed</h3><p>A log viewer with a filter language and a timeline, and blue screens with the driver that most likely caused them.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>And the rest</h2>
+      <p class="sub">All built in, in one app.</p>
+      <div class="grid">
+        <div class="card"><h3>Tabs and panes</h3><p>Drag any tab into a split or out into a window. Your layout comes back next time.</p></div>
+        <div class="card"><h3>A real text editor</h3><p>Syntax highlighting for 19 languages, folding, an outline, Git marks in the margin, and huge files.</p></div>
+        <div class="card"><h3>Remote folders</h3><p>SFTP servers from your <code>~/.ssh/config</code><span class="win"> and Android devices</span>, browsed like local ones.</p></div>
+        <div class="card"><h3>Bulk rename</h3><p>Rename hundreds of files by rules, with a live preview.</p></div>
+        <div class="card"><h3>Find in Files and folder compare</h3><p>Search a repository's contents, or diff two folders.</p></div>
+        <div class="card"><h3>SQLite</h3><p>Open a database, browse its tables and edit them.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- free beta for now: hidden; remove hidden (and uncomment the Pricing link and Buy license buttons) to sell licenses -->
+  <section class="band" id="pricing" hidden>
+    <div class="wrap">
+      <h2>Buy once, yours to keep</h2>
+      <p class="sub">fm is free while it's in beta. A license is optional until v1: buying one now supports fm early, at the early-bird price. Every license is perpetual, includes every feature and works on all your devices, with no subscription.</p>
+      <!-- the early-bird price is 20% off the one struck through; the checkout links: set each Buy license href before this goes live -->
+      <div class="plans">
+        <div class="plan">
+          <span class="deal">20% off · early bird</span>
+          <h3>Essential</h3>
+          <p class="for">For one person.</p>
+          <p class="price"><s>$50</s>$40<span>one-time</span></p>
+          <ul>
+            <li>Every feature</li>
+            <li>All your devices, at home or at work</li>
+            <li>A year of updates, from v1</li>
+            <li>Keep the version you have after they end</li>
+          </ul>
+          <a class="btn" href="buy/essential">Buy license</a>
+        </div>
+        <div class="plan pro">
+          <span class="deal">20% off · early bird</span>
+          <h3>Pro</h3>
+          <p class="for">For people who live in it.</p>
+          <p class="price"><s>$250</s>$200<span>one-time</span></p>
+          <ul>
+            <li>Everything in Essential</li>
+            <li>Every future update</li>
+            <li>Insider builds before they ship</li>
+            <li>Priority support</li>
+          </ul>
+          <a class="btn primary" href="buy/pro">Buy license</a>
+        </div>
+      </div>
+      <p class="fine">A perpetual license lets you use fm for as long as you like. When its updates end, the version you have keeps working; renew any time for new ones.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>How it's built</h2>
+      <p class="sub">One native program, drawn by the GPU every frame, so the interface never waits on the disk.</p>
+      <div class="facts">
+        <div class="fact"><b><span class="mac">Metal</span><span class="win">Direct3D</span></b><span>rendering, through Dear ImGui</span></div>
+        <div class="fact"><b><span class="mac">15 MB</span><span class="win">21 MB</span></b><span><span class="mac">disk image</span><span class="win">installer</span>, everything included</span></div>
+        <div class="fact"><b>No Electron</b><span>and no runtime to install</span></div>
+        <div class="fact"><b>No telemetry</b><span>no accounts, analytics or background update checks</span></div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="band end">
+    <div class="wrap">
+      <h2>Take it for a spin</h2>
+      <p class="sub">Download the free beta and see what it can do.</p>
+      <div class="cta">
+        <a class="btn primary mac" href="download/fm-macos-arm64.dmg">Download for Mac</a>
+        <a class="btn primary win" href="download/fm-windows-x64-setup.exe">Download for Windows</a>
+        <!-- <a class="btn" href="#pricing">Buy license</a> -->
+      </div>
+      <p class="fine mac">Work-in-progress preview v0.319 · 15 MB · macOS 13 or later, Apple Silicon</p>
+      <p class="fine win">Free beta v0.356 · 21 MB · Windows 10 and 11 · <a href="download/fm.exe" download>Portable fm.exe</a></p>
+      <p class="feedback">Found a bug, or have an idea? <a href="https://discord.gg/QfSU6YkYAF">Tell us on Discord</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>fm</span>
+    <a class="right" href="https://discord.gg/QfSU6YkYAF">Feedback and suggestions on Discord</a>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
